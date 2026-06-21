@@ -1,0 +1,12 @@
+# Portfolio reconstruction.
+# The surviving screenshots confirm the source path and access_combined sourcetype.
+
+[monitor:///var/log/apache2/access.log]
+disabled = false
+index = masar_lab
+sourcetype = access_combined
+
+[monitor:///var/log/apache2/error.log]
+disabled = false
+index = masar_lab
+sourcetype = apache:error

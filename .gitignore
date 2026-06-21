@@ -1,0 +1,43 @@
+# Credentials and local configuration
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*
+secrets*
+
+# Runtime logs and databases
+*.log
+!sample-data/*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Uploaded runtime content
+application/**/uploads/*
+!application/**/uploads/.gitkeep
+!application/**/uploads/.htaccess
+!application/**/uploads/index.html
+
+# Archives and temporary files
+*.zip
+*.7z
+*.tar
+*.gz
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Explicitly excluded active payload names
+shell.php
+webshell.php
+reverse-shell*
+meterpreter*

@@ -1,0 +1,7 @@
+index=* sourcetype=access_combined source="/var/log/apache2/access.log"
+"/masar/xss.php"
+| eval raw_lower=lower(_raw)
+| where match(raw_lower, "(<script|%3cscript|alert(\(|%28)|javascript:|javascript%3a|onerror=|onerror%3d)")
+| eval detection_name="Reflected XSS Attempt"
+| table _time host source clientip method uri_path status detection_name _raw
+| sort 0 _time

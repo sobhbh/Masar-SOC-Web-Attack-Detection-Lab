@@ -1,0 +1,7 @@
+index=* sourcetype=access_combined source="/var/log/apache2/access.log"
+"/masar/sql.php"
+| eval raw_lower=lower(_raw)
+| where match(raw_lower, "(1(%20|\+)+or(%20|\+)+1(%3d|=)1|union(%20|\+)+select|sleep(%28|\()|information_schema|%27(%20|\+)+or(%20|\+)|'(%20|\+)+or(%20|\+))")
+| eval detection_name="SQL Injection Attempt"
+| table _time host source clientip method uri_path status detection_name _raw
+| sort 0 _time

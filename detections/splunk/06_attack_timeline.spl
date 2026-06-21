@@ -1,0 +1,12 @@
+index=* sourcetype=access_combined source="/var/log/apache2/access.log"
+("/masar/upload.php" OR "/masar/uploads/" OR "/masar/cmd.php" OR "/masar/xss.php" OR "/masar/sql.php")
+| eval category=case(
+    match(lower(_raw), "/masar/uploads/[^?\s]+\\.(php|phtml|phar)"), "Possible Web Shell",
+    match(lower(_raw), "/masar/upload\.php"), "File Upload",
+    match(lower(_raw), "/masar/cmd\.php"), "Command Injection Endpoint",
+    match(lower(_raw), "/masar/xss\.php"), "XSS Endpoint",
+    match(lower(_raw), "/masar/sql\.php"), "SQL Injection Endpoint",
+    true(), "Other"
+)
+| table _time clientip method status category uri_path _raw
+| sort 0 _time

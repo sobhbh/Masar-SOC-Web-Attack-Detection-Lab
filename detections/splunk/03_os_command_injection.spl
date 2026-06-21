@@ -1,0 +1,7 @@
+index=* sourcetype=access_combined source="/var/log/apache2/access.log"
+"/masar/cmd.php"
+| eval raw_lower=lower(_raw)
+| where match(raw_lower, "(%3b|;|%26%26|&&|%7c|\||nc(%20|\+)|bash(%20|\+)-i|/bin/bash|whoami|uname(%20|\+)-a)")
+| eval detection_name="OS Command Injection Attempt"
+| table _time host source clientip method uri_path status detection_name _raw
+| sort 0 _time

@@ -1,0 +1,11 @@
+# Example Apache hardening for an upload directory.
+# Test in a controlled environment before use. PHP-FPM setups may require a different configuration.
+
+<Directory "/var/www/html/masar/uploads">
+    Options -ExecCGI
+    AllowOverride None
+
+    <FilesMatch "\.(php|phtml|phar)$">
+        Require all denied
+    </FilesMatch>
+</Directory>

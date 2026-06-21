@@ -1,0 +1,8 @@
+index=* sourcetype=access_combined source="/var/log/apache2/access.log"
+| eval raw_lower=lower(_raw)
+| where match(raw_lower, "/masar/upload\.php")
+    OR match(raw_lower, "/masar/uploads/")
+    OR match(raw_lower, "/masar/uploads/[^?\s]+\\.(php|phtml|phar)")
+| eval detection_name="Suspicious File Upload or Executable Access"
+| table _time host source clientip method uri_path status detection_name _raw
+| sort 0 _time
